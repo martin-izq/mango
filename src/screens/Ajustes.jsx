@@ -168,14 +168,14 @@ export default function Ajustes({ promptInstall, onInstall }) {
           </Campo>
         )}
 
-        {promptInstall && (
-          <button className="btn block mt-16" onClick={() => { promptInstall.prompt(); onInstall(); }}>
-            📲 Instalar app
-          </button>
-        )}
-        {!promptInstall && esIOS() && !estaInstalada() && (
-          <div className="soft mt-16" style={{ fontSize: 13, lineHeight: 1.5, padding: '10px 0' }}>
-            📲 <b>Instalar en iPhone:</b> tocá el botón compartir (⬆️) en Safari y elegí <b>"Añadir a pantalla de inicio"</b>.
+        {!estaInstalada() && (
+          <div className="mt-16" style={{ fontSize: 13, lineHeight: 1.6 }}>
+            {promptInstall
+              ? <button className="btn block" onClick={() => { promptInstall.prompt(); onInstall(); }}>📲 Instalar app</button>
+              : esIOS()
+                ? <p className="soft">📲 <b>Instalar en iPhone:</b> tocá ⬆️ en Safari → <b>"Añadir a pantalla de inicio"</b>.</p>
+                : <p className="soft">📲 <b>Instalar:</b> menú de Chrome → <b>"Añadir a pantalla de inicio"</b>.</p>
+            }
           </div>
         )}
         <button className="btn quiet block mt-16" onClick={salir}>Cerrar sesión</button>
