@@ -27,6 +27,13 @@ export default function App() {
   const { cargando, session, espacio, espacios, aviso, enVivo, perfil } = useApp();
   const [pantalla, setPantalla] = useState(leerHash);
   const [hoja, setHoja] = useState(null); // null | {} | movimiento
+  const [promptInstall, setPromptInstall] = useState(null);
+
+  useEffect(() => {
+    const handler = (e) => { e.preventDefault(); setPromptInstall(e); };
+    window.addEventListener('beforeinstallprompt', handler);
+    return () => window.removeEventListener('beforeinstallprompt', handler);
+  }, []);
 
   useEffect(() => {
     const onHash = () => {
@@ -87,7 +94,7 @@ export default function App() {
       {pantalla === 'movimientos' && <Movimientos abrirMovimiento={setHoja} />}
       {pantalla === 'presupuestos' && <Presupuestos />}
       {pantalla === 'reportes' && <Reportes />}
-      {pantalla === 'ajustes' && <Ajustes />}
+      {pantalla === 'ajustes' && <Ajustes promptInstall={promptInstall} onInstall={() => setPromptInstall(null)} />}
 
       <button className="fab" onClick={() => setHoja({})} aria-label="Anotar un movimiento">+</button>
 

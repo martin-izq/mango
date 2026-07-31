@@ -3,7 +3,10 @@ import { useApp } from '../store';
 import { Hoja, Campo, Renglon } from '../components/ui';
 import { saldosPorCuenta, plata, MONEDAS, leerMonto, formatear } from '../lib/money';
 
-export default function Ajustes() {
+const esIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
+const estaInstalada = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+
+export default function Ajustes({ promptInstall, onInstall }) {
   const {
     espacio, espacios, cuentas, categorias, movimientos, miembros, yo, perfil,
     invitar, salir, guardarEspacio, elegirEspacio, guardarNombre, cambiarLapicera, avisar,
@@ -165,6 +168,16 @@ export default function Ajustes() {
           </Campo>
         )}
 
+        {promptInstall && (
+          <button className="btn block mt-16" onClick={() => { promptInstall.prompt(); onInstall(); }}>
+            📲 Instalar app
+          </button>
+        )}
+        {!promptInstall && esIOS() && !estaInstalada() && (
+          <div className="soft mt-16" style={{ fontSize: 13, lineHeight: 1.5, padding: '10px 0' }}>
+            📲 <b>Instalar en iPhone:</b> tocá el botón compartir (⬆️) en Safari y elegí <b>"Añadir a pantalla de inicio"</b>.
+          </div>
+        )}
         <button className="btn quiet block mt-16" onClick={salir}>Cerrar sesión</button>
       </section>
 
