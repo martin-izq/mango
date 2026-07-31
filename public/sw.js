@@ -1,7 +1,7 @@
 // Cache del shell de la app. Los datos siempre salen de la red:
 // nunca servimos importes viejos desde el cache.
-const SHELL = 'mango-shell-v1';
-const ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
+const SHELL = 'mango-shell-v2';
+const ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icon-96.png', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
